@@ -33,7 +33,7 @@ import csv
 from subprocess import Popen, PIPE
 
 app = Flask(__name__)
-app.debug = True
+app.debug = False
 
 # Flask File uploads:
 # http://flask.pocoo.org/docs/patterns/fileuploads/

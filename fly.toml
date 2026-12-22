@@ -1,7 +1,4 @@
 # fly.toml app configuration file
-# See https://fly.io/docs/reference/configuration/ for information about how to use this file.
-#
-
 app = 'ipipet'
 primary_region = 'fra'
 
@@ -26,4 +23,4 @@ primary_region = 'fra'
   destination = "/app/uploads"
 
 [processes]
-  app = "gunicorn --bind 0.0.0.0:8080 --workers 2 --timeout 120 app:app"
+  app = "/app/.venv/bin/gunicorn --bind 0.0.0.0:8080 --workers 2 --timeout 120 app:app"

@@ -1,227 +1,64 @@
-{% extends "layout.html" %}
-{% block body %}
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iPipet — Tool</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fbf9f7;--ink:#19171d;--muted:#625c68;--line:#ded9e1;--violet:#8b6bc1;--deep:#4e347e;--lav:#eee8f5;--sans:"DM Sans",Arial,sans-serif;--mono:"DM Mono",monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}a{color:var(--deep);text-decoration:none}
+.page{width:min(1200px,calc(100% - 88px));margin:auto}header{height:88px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
+.logo{font-size:38px;letter-spacing:-.075em;font-weight:600;color:var(--ink)}nav{display:flex;gap:34px;align-items:center;font:13px var(--mono)}nav a{color:var(--ink)}nav .active{border-bottom:2px solid var(--ink);padding:9px 0}
+main{padding:43px 0 60px}.top{display:grid;grid-template-columns:1fr 1.05fr;gap:45px;align-items:center;padding:10px 0 36px}
+.kicker{font:11px var(--mono);letter-spacing:.13em;color:var(--deep)}h1{font-size:clamp(36px,4vw,55px);line-height:1.05;letter-spacing:-.06em;margin:15px 0 14px;font-weight:600}
+.lead{font:14px/1.7 var(--mono);color:var(--muted);max-width:490px;margin:0}
+.plate-img{display:block;width:100%;height:auto;margin-top:8px}.plate-box{background:#f3eef8;border-radius:22px;padding:14px 18px 8px;position:relative}
+.plate-box:before{content:"96-WELL PLATE";position:absolute;top:14px;left:22px;font:9px var(--mono);letter-spacing:.1em;color:var(--deep)}
+.plate-hero{display:block;width:100%;height:auto;margin-top:10px;border-radius:14px;mix-blend-mode:multiply}
 
-<!--This file is part of iPipet.
-copyright (c) 2014 Dina Zielinski (dina@wi.mit.edu)
-
-	iPipet is free software: you can redistribute it and/or modify
-	it under the terms of the GNU Affero General Public License as published by
-	the Free Software Foundation, either version 3 of the License, or any later version.
-
-	iPipet is distributed in the hope that it will be useful,
-	but WITHOUT ANY WARRANTY; without even the implied warranty of
-	MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-	GNU General Public License for more details.
-
-	You should have received a copy of the GNU Affero General Public License
-	along with iPipet.  If not, see <http://www.gnu.org/licenses/agpl-3.0.html>.
--->
-
-<div class="container">
-
-<!-- HEADER + BANNER -->
-<div class="row page-header">
-	<div class="col-xs-9">
-		<div class="col-xs-9">
-		<div class="header-text">
-			<strong>iPipet</strong>
-		</div>
-		<font style="font-size:22px">
-			&nbsp;a smart benchtop tool
-		</font>
-	</div>
+.plate-caption{display:flex;justify-content:space-between;gap:12px;font:10px var(--mono);color:#776c80;padding:2px 6px 7px}
+.section-title{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding:0 0 12px;margin:24px 0 22px}
+.section-title h2{font-size:22px;font-weight:600;letter-spacing:-.04em;margin:0}.section-title span{font:10px var(--mono);color:#81788a}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.field{margin-bottom:22px}.field label,.field-label{display:block;font:12px var(--mono);color:#39343e;margin-bottom:9px}
+input[type=text],input[type=email],input[type=file]{font:13px var(--sans);color:var(--ink)}
+input[type=text],input[type=email]{width:100%;height:44px;border:1px solid #d5cedb;border-radius:7px;background:#fff;padding:0 13px;outline:none}
+input:focus{border-color:var(--violet);box-shadow:0 0 0 3px #8b6bc122}
+input[type=file]{width:100%;padding:12px;border:1px dashed #c9bfd6;border-radius:7px;background:#fff}
+.help{font:11px/1.6 var(--mono);color:#817987;margin:8px 0 0}
+.choice-row{display:flex;flex-wrap:wrap;gap:10px}.choice{display:flex;align-items:center;gap:8px;border:1px solid #d9d2df;background:#fff;border-radius:7px;padding:10px 13px;font:12px var(--mono);cursor:pointer}.choice input{accent-color:var(--violet)}
+.checkline{display:flex;align-items:center;gap:9px;font:12px var(--mono);color:#514a58}.checkline input{accent-color:var(--violet)}
+.upload-panel{border:1px solid var(--line);border-radius:14px;padding:25px;background:#fff}
+.file-spec{font:11px/1.7 var(--mono);background:#f7f4f9;border-radius:7px;padding:12px;color:#62586c;margin-top:12px;overflow-wrap:anywhere}
+.submit-row{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:25px;padding-top:20px;border-top:1px solid var(--line)}
+.submit{border:0;border-radius:8px;background:#211f24;color:white;height:49px;padding:0 24px;font:600 14px var(--sans);cursor:pointer}.submit:hover{background:var(--deep)}
+.cite{font:10px/1.6 var(--mono);color:#817987;max-width:560px}.cite a{text-decoration:underline}
+.bottom-links{display:flex;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:18px;margin-top:35px;font:11px var(--mono)}
+@media(max-width:850px){.page{width:calc(100% - 48px)}.top{grid-template-columns:1fr;gap:24px}.form-grid{grid-template-columns:1fr}.plate-img{display:block;width:100%;height:auto;margin-top:8px}.plate-box{max-width:700px}}
+@media(max-width:560px){.page{width:calc(100% - 34px)}header{height:72px}.logo{font-size:32px}nav{gap:15px;font-size:11px}main{padding-top:28px}.top{padding-bottom:22px}h1{font-size:38px}.plate-img{display:block;width:100%;height:auto;margin-top:8px}.plate-box{padding:10px 6px 5px}.plate-box:before{left:12px}.section-title h2{font-size:19px}.upload-panel{padding:17px}.submit-row{align-items:flex-start;flex-direction:column}.submit{width:100%}}
+</style></head>
+<body><div class="page">
+<header><a class="logo" href="/">iPipet</a><nav><a class="active" href="/home">Tool</a><a href="/usage">About / Docs</a><a href="https://github.com/dinovski/iPipet">GitHub ↗</a></nav></header>
+<main>
+<section class="top">
+<div><div class="kicker">IPIPET / TOOL</div><h1>Plan your pipetting steps.</h1><p class="lead">Upload a CSV file containing sample and reagent transfers. iPipet turns the instructions into a visual guide for the bench.</p></div>
+<div class="plate-box"><img class="plate-img" src="{{ url_for('static', filename='img/ipipet-96-well-plate-4x.webp') }}" alt="96-well microplate with exactly 8 rows and 12 columns"><div class="plate-caption"><span>8 ROWS × 12 COLUMNS</span><span>96 WELLS · PURPLE = SAMPLE MAP</span></div></div></section>
+<div class="section-title"><h2>Upload a new design</h2><span>CSV / PIPETTING INSTRUCTIONS</span></div>
+<form method="post" action="/create" enctype="multipart/form-data">
+<div class="form-grid">
+<div class="upload-panel">
+<div class="field"><label for="input_description">DESCRIPTION *</label><input id="input_description" name="description" type="text" placeholder="Project description" required></div>
+<div class="field"><label for="input_pooling_file">CSV FILE *</label><input id="input_pooling_file" name="csv_file" type="file" accept=".csv,text/csv" required><p class="help">Choose a CSV file or browse <a href="/community">shared designs</a>.</p>
+<div class="file-spec">Required columns:<br>source_plate, source_well, destination_plate, destination_well<br><br>Optional columns: volume, info</div></div>
+<label class="checkline"><input type="checkbox" name="share_design" id="share_design" value="yes"> Share this design on the <a href="/community">Community Page</a></label>
 </div>
-	<div class="col-xs-3">
-		<div class="pull-right">
-			<a href="https://wi.mit.edu/"><img src="{{ url_for("static", filename="img/logo_wibr.png") }}" /></a>
-		</div>
-	</div>
-</div>
-
-<div class="row">
-	<div class="col-sm-12">
-			<div class="btn-group btn-group-justified">
-				<a type="button" class="btn btn-default" style="font-size:18px; color:white; background-color:#653A71" href="{{ url_for("usage") }}">ABOUT</a>
-						
-			<div class="btn-group">
-				<button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown" style="font-size:18px; color:white; background-color:#653A71">DEMO&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="caret"></span></button>
-				<ul class="dropdown-menu" role="menu">
-					<li><a style="font-size:20px" href="{{ url_for("show", id="demolnk1") }}">single-channel 96</a></li>
-					<li><a style="font-size:20px" href="{{ url_for("show", id="demolnk8") }}">multi-channel 96</a></li>
-					<li><a style="font-size:20px" href="{{ url_for("show", id = "384demo1") }}">single-channel 384</a></li>
-				</ul>
-			</div>
-			
-			<div class="btn-group">
-				<a type="button" class="btn btn-default" style="font-size:18px; color:white; background-color:#653A71" href="http://vimeo.com/1102717492"> VIDEO</a>
-			</div>
-			
-			<div class="btn-group">
-				<button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown" style="font-size:18px; color:white; background-color:#653A71">FILES&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="caret"></span></button>
-				<ul class="dropdown-menu" role="menu">
-					<li><a style="font-size:20px" href="{{url_for("community",_external=True)}}"target="_blank">Shared designs</a></li>
-					<li><a style="font-size:20px" href="http://www.thingiverse.com/thing:339588" target="_blank">3D printing</a></li>
-					<li><a style="font-size:20px" href="https://github.com/dinovski/ipipet" target="_blank">Source code</a></li>
-					<li><a style="font-size:20px" href="{{ url_for("static", filename="files/manuscript.pdf") }}" target="_blank">Manuscript</a></li>
-					<li><a style="font-size:20px" href="{{ url_for("static", filename="files/nature_outlook2024.pdf") }}" target="_blank">Nature Outlook</a></li>
-				</ul>
-				
-			</div>
-			
-	</div>
-	<div><br/></div>
-<div class="row">
-	<div class="col-sm-7">
-
-	<p style="font-size:20px; background-color:#F0F0F0; color:#653A71; text-align:center">
-  		<br/>
-  		<strong>iPipet is a benchtop tool to track the transfer of samples and reagents by illuminating 96 and 384 well plates on a tablet computer.</strong>
-  		<br/><br/>
-  		<a href="https://bsky.app/intent/compose?text=Check%20out%20iPipet%20%E2%80%93%20a%20handy%20tool%20for%20lab%20pipetting%20workflows!&url=http://ipipet.com/" 
-     	target="_blank" 
-     	rel="noopener noreferrer" 
-     	style="text-decoration: none;">
-    	<!-- Bluesky PNG Icon (from static folder) -->
-    	<img src="/static/img/bluesky_logo.png" alt="Bluesky" width="28" height="28" style="vertical-align: middle; margin-right: 5px;">
-    	Share on Bluesky
-    	<br/><br />
-  		</a>
-	</p>
-			
-	</div>
-	
-		<div class="col-sm-5">
-		<img class="pull-right" src="./static/img/IMG_2511_resize.jpg" height="200" width="300">
-		</div>
-
-	</div>
-</div>
-	
-	
-</div> <!-- container -->
-
-<br/>
-
-<div class="panel panel-default">
-	
-		<div class="panel-heading">
-		<h2 class="panel-title" style="color:#653A71; font-size:20px">&nbsp;<strong>Upload a new design:&nbsp;a CSV file with pipetting instructions</strong></h2>
-		</div>
-	
-
- <div class="panel-body">
- 
-<!-- Form -->
-<div class="row">
-<div class="col-xs-12">
-
-<form class="form-horizontal" role="form" method="post" action="{{ url_for("create") }}" enctype="multipart/form-data" >
-<!-- description -->
-  <div class="form-group">
-    <label for="input_description" class="col-sm-3 control-label">Description:*</label>
-    <div class="col-sm-6">
-      <input type="text" class="form-control" id="input_description" name="description" placeholder="project description">
-       
-    </div>
-  </div>
-<!-- file upload -->
-  <div class="form-group">
-    <label for="input_pooling_file" class="col-sm-3 control-label">CSV&nbsp;File:*</label>
-    <div class="col-sm-9">
-	<p>
-       Browse <a href="{{ url_for("community") }}">shared designs</a> or upload your own:
-       </p>
-       <input type="file" name="csv_file" id="input_pooling_file">
-       <p class="help-block">
-File MUST be in CSV format with the following columns &nbsp;(brackets represent optional fields):<br/>
-source_plate, source_well, destination_plate, destination_well, [volume], [info]
-      </p>
-    </div>
-  </div>
-  
-<!--Share Plate Design-->
-<div class="form-group">
-    <label for="share_design" class="col-sm-3 control-label">Sharing:</label>
-    <div class="col-sm-6">
-	<div class="checkbox">
-		<label>
-		<input type="checkbox" name="share_design" id="share_design" value="yes">
-		share this file on the <a href="{{ url_for("community") }}">Community Page</a>
-		</label>
-       	</div>
-    </div>
-</div>  
-  
-<!--pipet type -->
-<div class="form-group">
-    <label for="input_description" class="col-sm-3 control-label">Pipet type:*</label>
-    <div class="col-sm-6">
-    <div class="radio">
-  <label>
-    <input type="radio" name="pipet_type" id="optionsRadios1" value="single" checked>
-	single-channel
-  </label>
-</div>
-<div class="radio">
-  <label>
-    <input type="radio" name="pipet_type" id="optionsRadios2" value="multi8">
-    multi-channel (96 well plates only)
-  </label>
-   <p class="help-block">Select multi-channel to light up 8 wells simultaneously. <br/>Your CSV file must be formatted accordingly.</p>
+<div class="upload-panel">
+<div class="field"><span class="field-label">PIPETTE TYPE *</span><div class="choice-row"><label class="choice"><input type="radio" name="pipet_type" value="single" checked> Single-channel</label><label class="choice"><input type="radio" name="pipet_type" value="multi8"> Multichannel (8)</label></div><p class="help">Multichannel mode illuminates 8 wells simultaneously. Format the CSV accordingly.</p></div>
+<div class="field"><span class="field-label">PLATE TYPE *</span><div class="choice-row"><label class="choice"><input type="radio" name="plate_type" value="96" checked> 96 well</label><label class="choice"><input type="radio" name="plate_type" value="384"> 384 well</label></div><p class="help">Format the CSV according to the selected plate type.</p></div>
+<div class="field"><label for="input_email">EMAIL (OPTIONAL)</label><input id="input_email" name="email" type="email" placeholder="name@institution.org"><p class="help">Your link and instructions will be sent to this address. Your email is not used for other purposes.</p></div>
 </div>
 </div>
-</div>
-
-<!--plate type -->
-<div class="form-group">
-    <label for="input_description" class="col-sm-3 control-label">Plate type:*</label>
-    <div class="col-sm-6">
-	<div class="radio">
-		<label>
-		<input type="radio" name="plate_type" id="optionsRadios1" value="96" checked>
-		96 well
-		</label>
-	</div>
-<div class="radio">
-  <label>
-    <input type="radio" name="plate_type" id="optionsRadios2" value="384">
-    384 well
-  </label>
-   <p class="help-block">Remember to format your CSV file according to plate type.</p>
-</div>
-</div>
-</div>
-
-<!-- put email button here -->
-<h4 class="page-header"></h4>
-<div class="form-group">
-    <label for="input_email" class="col-sm-3 control-label">Email (optional):</label>
-    <div class="col-sm-6">
-      <input type="email" class="form-control" id="input_email" name="email" placeholder="email address">
-      <p class="help-block">An email with your link and instructions will be sent to this address. We will NOT share or use your email for any other purposes.</p>
-    </div>
-  </div>
-
-<!-- submit button -->
-  <div class="form-group">
-    <div class="col-sm-offset-3 col-sm-5">
-      <button type="submit" class="btn btn-primary btn-lg btn-block" style="background-color:#653A71">SUBMIT CSV</button>
-    </div>
-  </div>
-  
-  <center>If you use <strong>iPipet</strong> please cite the paper in any published work:</center>
-  <center><a href="http://www.nature.com/nmeth/journal/v11/n8/full/nmeth.3028.html" target="_blank" style="font-size:12px;">Zielinski D, Gordon A, Zaks BL, Erlich Y. iPipet: sample handling using a tablet. Nat Methods. 2014 Jul 30;11(8):784-5.</a></center>
+<div class="submit-row"><p class="cite">If you use iPipet, please cite: Zielinski D, Gordon A, Zaks BL, Erlich Y. <em>iPipet: sample handling using a tablet.</em> Nature Methods (2014).</p><button class="submit" type="submit">SUBMIT CSV&nbsp; →</button></div>
 </form>
-
-
-</div> 
-</div>
-</div> <!-- panel body close -->
-</div> <!-- panel container close -->
-
-<div class="col-sm-12">&#169; Erlich Lab 2014</div>
-<br/>
-<br/>
-</div><!-- container -->
-
-{% endblock %}
+<div class="bottom-links"><a href="/usage">How to use iPipet</a><a href="/community">Shared designs</a><a href="https://github.com/dinovski/iPipet">Source code</a></div>
+</main></div></body></html>

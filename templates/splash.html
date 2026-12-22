@@ -1,43 +1,46 @@
-{% extends "layout.html" %}
-{% block body %}
-
-
-<!--This file is part of iPipet.
-copyright (c) 2014 Dina Zielinski (dina@wi.mit.edu)
-
-	iPipet is free software: you can redistribute it and/or modify
-	it under the terms of the GNU Affero General Public License as published by
-	the Free Software Foundation, either version 3 of the License, or any later version.
-
-	iPipet is distributed in the hope that it will be useful,
-	but WITHOUT ANY WARRANTY; without even the implied warranty of
-	MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-	GNU General Public License for more details.
-
-	You should have received a copy of the GNU Affero General Public License
-	along with iPipet.  If not, see <http://www.gnu.org/licenses/agpl-3.0.html>.
--->
-
-<div class="splash-center">
-	<a href="https://wi.mit.edu/"><img src="{{ url_for("static", filename="img/splash_screen_scaled_900.png") }}" /></a>
-	
-	<div class="splash-title">
-		<div class="splash-title-text">
-			<div class="splash-title-text-main">
-				iPipet
-			</div>
-			<div class="splash-title-text-sub">
-				a smart benchtop tool
-			</div>
-		</div>
-	
-		<a class="btn-splash" href="{{ url_for("home") }}">&nbsp;</a>
-	</div>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iPipet — smart pipetting at the bench</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fbf9f7;--ink:#19171d;--muted:#514c55;--line:#d0cbd1;--violet:#8b6bc1;--deep:#4e347e;--lavender:#eee8f5;--sans:"DM Sans",Arial,sans-serif;--mono:"DM Mono",monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}
+.page{width:min(1320px,calc(100% - 104px));margin:auto}header{height:92px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:42px;font-weight:600;letter-spacing:-.075em}.nav{display:flex;gap:46px;align-items:center;font:500 15px var(--mono)}.nav a{padding:9px 0}.nav .current{border-bottom:2px solid var(--violet);color:var(--deep)}
+.hero{min-height:650px;display:grid;grid-template-columns:1fr .88fr;gap:66px;align-items:center;padding:35px 0 65px;position:relative;background:radial-gradient(ellipse at 82% 48%,#eee8f580 0%,#f4eff800 48%);}
+.cross{position:absolute;width:34px;height:34px;opacity:.72;background:linear-gradient(var(--violet),var(--violet)) center/1px 100% no-repeat,linear-gradient(var(--violet),var(--violet)) center/100% 1px no-repeat}.cross.a{top:12px;left:-48px}.cross.b{right:-48px;bottom:40px}
+.kicker{font:11px var(--mono);letter-spacing:.13em;color:var(--deep);margin-bottom:25px}
+h1{font-size:clamp(48px,5.1vw,76px);line-height:1.04;letter-spacing:-.065em;font-weight:600;margin:0;max-width:720px}
+.subline{display:flex;align-items:center;gap:28px;font:500 20px var(--mono);letter-spacing:.025em;margin-top:43px}.subline:before{content:"";width:42px;height:2px;background:var(--violet)}.subline{color:var(--deep)}
+.intro{font:17px/1.7 var(--mono);color:#403b44;max-width:610px;margin:25px 0 0}
+.actions{display:flex;flex-wrap:wrap;gap:16px;margin-top:37px}.btn{height:57px;padding:0 24px;border:1px solid var(--ink);border-radius:9px;display:inline-flex;align-items:center;gap:13px;font-size:16px;font-weight:600}.primary{background:var(--deep);color:white;border-color:var(--deep);box-shadow:0 7px 18px #4e347e20}.secondary{background:#fbf9f7;border-color:#a99bb9;color:var(--deep)}.btn{transition:background .18s ease,border-color .18s ease,transform .18s ease}.btn:hover{transform:translateY(-1px)}.primary:hover{background:#3e2869}.secondary:hover{background:#f1ebf7;border-color:var(--violet)}
+.photo{width:min(100%,470px);aspect-ratio:3 / 4;position:relative;overflow:hidden;border-radius:18px;background:#eee8f5;border:1px solid #e1d8eb;box-shadow:0 18px 50px #50377a20;justify-self:end}
+.photo img{width:100%;height:100%;object-fit:contain;object-position:center center;display:block;filter:none;background:#eee8f5}
+.photo:after{content:none}
+.photo-note{position:absolute;bottom:14px;left:14px;background:#fbf9f7ed;color:var(--deep);padding:9px 12px;border-radius:6px;font:10px var(--mono);letter-spacing:.07em}
+.capabilities{border-top:1px solid #cfc3dc;display:grid;grid-template-columns:repeat(4,1fr);gap:30px;padding:28px 0 35px}
+.cap .num{font:11px var(--mono);color:var(--violet)}.cap-icon{width:42px;height:42px;color:var(--violet);display:block;margin:0 0 10px}.cap-icon svg{width:100%;height:100%;display:block}.cap h2{font:500 20px var(--mono);margin:8px 0 6px}.cap p{font:13px/1.55 var(--mono);color:var(--muted);max-width:245px;margin:0}
+footer{border-top:1px solid #cfc3dc;padding:21px 0 27px;display:flex;justify-content:space-between;gap:18px;font:11px var(--mono);color:#716b75}
+@media(max-width:850px){.page{width:calc(100% - 48px)}.hero{grid-template-columns:1fr;gap:38px;padding-top:48px}.photo{width:min(100%,430px);aspect-ratio:3 / 4;max-width:430px;margin:auto}.cross.a{left:-18px}.cross.b{right:-18px}}
+@media(max-width:560px){.page{width:calc(100% - 36px)}header{height:75px}.logo{font-size:34px}.nav{gap:17px;font-size:12px}.nav .docs{display:none}.hero{padding:45px 0;min-height:0}h1{font-size:clamp(42px,11vw,58px)}.subline{font-size:13px;gap:14px;margin-top:30px}.subline:before{width:25px}.intro{font-size:13px}.actions{gap:9px;margin-top:28px}.btn{height:50px;padding:0 15px;font-size:13px}.photo{width:100%;max-width:360px;aspect-ratio:3 / 4}.capabilities{grid-template-columns:repeat(2,1fr);gap:23px 15px}.cap h2{font-size:17px}.cap p{font-size:11px}footer{flex-direction:column}}
+</style></head>
+<body><div class="page">
+<header><a class="logo" href="/">iPipet</a><nav class="nav"><a class="current" href="/home">Tool</a><a href="/usage">About</a><a class="docs" href="/usage">Docs</a><a href="https://github.com/dinovski/iPipet" aria-label="GitHub">◉</a></nav></header>
+<main><section class="hero"><span class="cross a"></span><span class="cross b"></span>
+<div><div class="kicker">IPIPET / SMART BENCHTOP TOOL</div><h1>A smarter way<br>to pipette.</h1>
+<div class="subline">PLAN + VISUALIZE + PIPET</div>
+<p class="intro">A simple computational companion for plate-based laboratory work. Plan transfers, follow pipetting steps, and keep sample handling clear at the bench.</p>
+<div class="actions"><a class="btn primary" href="/home">Open iPipet <span>→</span></a><a class="btn secondary" href="https://github.com/dinovski/iPipet">◉ &nbsp; Source code</a></div>
 </div>
-
-
-	
-	
-	
-	
-{% endblock %}
+<div class="photo"><img src="{{ url_for('static', filename='img/splash_screen_scaled_900.webp') }}" alt="Pipetting at the laboratory bench"><div class="photo-note">AT THE BENCH · IPIPET</div></div>
+</section>
+<section class="capabilities">
+<div class="cap"><span class="cap-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 7 5 17l19 10 19-10L24 7Z M5 24l19 10 19-10 M5 31l19 10 19-10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><h2>Design</h2><p>Create pooling strategies for your samples</p></div>
+<div class="cap"><span class="cap-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 12h36M6 24h36M6 36h36" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="12" r="3.5" fill="#fbf9f7" stroke="currentColor" stroke-width="1.8"/><circle cx="31" cy="24" r="3.5" fill="#fbf9f7" stroke="currentColor" stroke-width="1.8"/><circle cx="15" cy="36" r="3.5" fill="#fbf9f7" stroke="currentColor" stroke-width="1.8"/></svg></span><h2>Optimize</h2><p>Keep track of every sample and transfer volume</p></div>
+<div class="cap"><span class="cap-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5h8v4h-8z"/><path d="M22 9v4h4V9"/><path d="M17 13h14v5H17z"/><path d="M18 18h12v13H18z"/><path d="M15 21h3m12 0h3"/><path d="M21 31h6v7h-6z"/><path d="M22 38h4l-2 6z"/><path d="M20 24h8M20 27h8"/></g><path d="M22 14h4" stroke="currentColor" stroke-width="1.2" opacity=".55"/></svg></span><h2>Execute</h2><p>Get a step-by-step pipetting plan</p></div>
+<div class="cap"><span class="cap-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="10" cy="10" r="3.1" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="24" cy="10" r="3.1" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="38" cy="10" r="3.1" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="10" cy="24" r="3.1" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="24" cy="24" r="3.1" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="38" cy="24" r="3.1" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="10" cy="38" r="3.1" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="24" cy="38" r="3.1" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="38" cy="38" r="3.1" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span><h2>Pool</h2><p>Streamline downstream assays and sequencing</p></div>
+</section></main>
+<footer><span>iPipet · A smart benchtop tool</span><span>96- and 384-well plate workflows</span><span><a href="https://github.com/dinovski/iPipet">GitHub ↗</a></span></footer>
+</div></body></html>
