@@ -42,7 +42,7 @@ input[type=file]{width:100%;padding:12px;border:1px dashed #c9bfd6;border-radius
 <main>
 <section class="top">
 <div><div class="kicker">IPIPET / TOOL</div><h1>Plan your pipetting steps.</h1><p class="lead">Upload a CSV file containing sample and reagent transfers. iPipet turns the instructions into a visual guide for the bench.</p></div>
-<div class="plate-box"><img class="plate-img" src="{{ url_for('static', filename='img/ipipet-96-well-plate-4x.webp') }}" alt="96-well microplate with exactly 8 rows and 12 columns"><div class="plate-caption"><span>8 ROWS × 12 COLUMNS</span><span>96 WELLS · PURPLE = SAMPLE MAP</span></div></div></section>
+<div class="plate-box"><img class="plate-img" src="{{ url_for('static', filename='img/ipipet-96-well-plate-4x.webp') }}" alt="96-well microplate with exactly 8 rows and 12 columns"><div class="plate-caption"><span>8 ROWS × 12 COLUMNS</span><span>96 WELLS · SAMPLE MAP</span></div></div></section>
 <div class="section-title"><h2>Upload a new design</h2><span>CSV / PIPETTING INSTRUCTIONS</span></div>
 <form method="post" action="/create" enctype="multipart/form-data">
 <div class="form-grid">
@@ -60,5 +60,13 @@ input[type=file]{width:100%;padding:12px;border:1px dashed #c9bfd6;border-radius
 </div>
 <div class="submit-row"><p class="cite">If you use iPipet, please cite: Zielinski D, Gordon A, Zaks BL, Erlich Y. <em>iPipet: sample handling using a tablet.</em> Nature Methods (2014).</p><button class="submit" type="submit">SUBMIT CSV&nbsp; →</button></div>
 </form>
-<div class="bottom-links"><a href="/usage">How to use iPipet</a><a href="/community">Shared designs</a><a href="https://github.com/dinovski/iPipet">Source code</a></div>
+<div class="section-title"><h2>Resources</h2><span>DOCUMENTATION / DOWNLOADS</span></div>
+<div class="bottom-links">
+<a href="/usage">How to use iPipet</a>
+<a href="/community">Shared designs</a>
+<a href="https://www.thingiverse.com/thing:339588" target="_blank" rel="noopener noreferrer">3D-printable plate adapter (STL) ↗</a>
+<a href="{{ url_for('static', filename='files/manuscript.pdf') }}" target="_blank" rel="noopener noreferrer">iPipet manuscript (PDF) ↗</a>
+<a href="{{ url_for('static', filename='files/nature_outlook2024.pdf') }}" target="_blank" rel="noopener noreferrer">Nature Outlook (PDF) ↗</a>
+<a href="https://github.com/dinovski/iPipet" target="_blank" rel="noopener noreferrer">Source code ↗</a>
+</div>
 </main></div></body></html>
