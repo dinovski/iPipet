@@ -1,5 +1,4 @@
-# fly.toml app configuration file generated for ipipet on 2025-07-10T08:06:27Z
-#
+# fly.toml app configuration file
 # See https://fly.io/docs/reference/configuration/ for information about how to use this file.
 #
 
@@ -21,3 +20,10 @@ primary_region = 'fra'
   cpu_kind = 'shared'
   cpus = 1
   memory_mb = 1024
+
+[mounts]
+  source = "uploads"
+  destination = "/app/uploads"
+
+[processes]
+  app = "gunicorn --bind 0.0.0.0:8080 --workers 2 --timeout 120 app:app"
