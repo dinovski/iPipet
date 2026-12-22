@@ -38,11 +38,11 @@ input[type=file]{width:100%;padding:12px;border:1px dashed #c9bfd6;border-radius
 @media(max-width:560px){.page{width:calc(100% - 34px)}header{height:72px}.logo{font-size:32px}nav{gap:15px;font-size:11px}main{padding-top:28px}.top{padding-bottom:22px}h1{font-size:38px}.plate-img{display:block;width:100%;height:auto;margin-top:8px}.plate-box{padding:10px 6px 5px}.plate-box:before{left:12px}.section-title h2{font-size:19px}.upload-panel{padding:17px}.submit-row{align-items:flex-start;flex-direction:column}.submit{width:100%}}
 </style></head>
 <body><div class="page">
-<header><a class="logo" href="/">iPipet</a><nav><a class="active" href="/home">Tool</a><a href="/usage">About / Docs</a><a href="https://github.com/dinovski/iPipet">GitHub ↗</a></nav></header>
+<header><a class="logo" href="/">iPipet</a><nav><a class="active" href="/home">Tool</a><a href="/usage">About</a><a href="#resources">Resources</a><a href="https://github.com/dinovski/iPipet">GitHub ↗</a></nav></header>
 <main>
 <section class="top">
 <div><div class="kicker">IPIPET / TOOL</div><h1>Plan your pipetting steps.</h1><p class="lead">Upload a CSV file containing sample and reagent transfers. iPipet turns the instructions into a visual guide for the bench.</p></div>
-<div class="plate-box"><img class="plate-img" src="{{ url_for('static', filename='img/ipipet-96-well-plate-4x.webp') }}" alt="96-well microplate with exactly 8 rows and 12 columns"><div class="plate-caption"><span>8 ROWS × 12 COLUMNS</span><span>96 WELLS · SAMPLE MAP</span></div></div></section>
+<div class="plate-box"><img class="plate-img" src="{{ url_for('static', filename='img/ipipet-96-well-plate-4x.webp') }}" alt="96-well microplate with exactly 8 rows and 12 columns"><div class="plate-caption"><span>8 ROWS × 12 COLUMNS</span><span>96 WELLS · PURPLE = SAMPLE MAP</span></div></div></section>
 <div class="section-title"><h2>Upload a new design</h2><span>CSV / PIPETTING INSTRUCTIONS</span></div>
 <form method="post" action="/create" enctype="multipart/form-data">
 <div class="form-grid">
@@ -60,7 +60,7 @@ input[type=file]{width:100%;padding:12px;border:1px dashed #c9bfd6;border-radius
 </div>
 <div class="submit-row"><p class="cite">If you use iPipet, please cite: Zielinski D, Gordon A, Zaks BL, Erlich Y. <em>iPipet: sample handling using a tablet.</em> Nature Methods (2014).</p><button class="submit" type="submit">SUBMIT CSV&nbsp; →</button></div>
 </form>
-<div class="section-title"><h2>Resources</h2><span>DOCUMENTATION / DOWNLOADS</span></div>
+<div id="resources" class="section-title"><h2>Resources</h2><span>DOCUMENTATION / DOWNLOADS</span></div>
 <div class="bottom-links">
 <a href="/usage">How to use iPipet</a>
 <a href="/community">Shared designs</a>

@@ -23,11 +23,12 @@ h1{font-size:clamp(48px,5.1vw,76px);line-height:1.04;letter-spacing:-.065em;font
 .capabilities{border-top:1px solid #cfc3dc;display:grid;grid-template-columns:repeat(4,1fr);gap:30px;padding:28px 0 35px}
 .cap .num{font:11px var(--mono);color:var(--violet)}.cap-icon{width:42px;height:42px;color:var(--violet);display:block;margin:0 0 10px}.cap-icon svg{width:100%;height:100%;display:block}.cap h2{font:500 20px var(--mono);margin:8px 0 6px}.cap p{font:13px/1.55 var(--mono);color:var(--muted);max-width:245px;margin:0}
 footer{border-top:1px solid #cfc3dc;padding:21px 0 27px;display:flex;justify-content:space-between;gap:18px;font:11px var(--mono);color:#716b75}
+.resources{border-top:1px solid #cfc3dc;padding:28px 0 34px}.resources-heading{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #cfc3dc;padding-bottom:12px;margin-bottom:18px}.resources-heading h2{font:500 20px var(--mono);margin:0}.resources-heading span{font:10px var(--mono);color:var(--muted)}.resource-links{display:flex;flex-wrap:wrap;gap:14px 28px;font:12px var(--mono)}.resource-links a{color:var(--deep)}.resource-links a:hover{text-decoration:underline}
 @media(max-width:850px){.page{width:calc(100% - 48px)}.hero{grid-template-columns:1fr;gap:38px;padding-top:48px}.photo{width:min(100%,430px);aspect-ratio:3 / 4;max-width:430px;margin:auto}.cross.a{left:-18px}.cross.b{right:-18px}}
 @media(max-width:560px){.page{width:calc(100% - 36px)}header{height:75px}.logo{font-size:34px}.nav{gap:17px;font-size:12px}.nav .docs{display:none}.hero{padding:45px 0;min-height:0}h1{font-size:clamp(42px,11vw,58px)}.subline{font-size:13px;gap:14px;margin-top:30px}.subline:before{width:25px}.intro{font-size:13px}.actions{gap:9px;margin-top:28px}.btn{height:50px;padding:0 15px;font-size:13px}.photo{width:100%;max-width:360px;aspect-ratio:3 / 4}.capabilities{grid-template-columns:repeat(2,1fr);gap:23px 15px}.cap h2{font-size:17px}.cap p{font-size:11px}footer{flex-direction:column}}
 </style></head>
 <body><div class="page">
-<header><a class="logo" href="/">iPipet</a><nav class="nav"><a class="current" href="/home">Tool</a><a href="/usage">About</a><a class="docs" href="/usage">Docs</a><a href="https://github.com/dinovski/iPipet" aria-label="GitHub">◉</a></nav></header>
+<header><a class="logo" href="/">iPipet</a><nav class="nav"><a class="current" href="/home">Tool</a><a href="/usage">About</a><a href="#resources">Resources</a><a href="https://github.com/dinovski/iPipet" aria-label="GitHub">◉</a></nav></header>
 <main><section class="hero"><span class="cross a"></span><span class="cross b"></span>
 <div><div class="kicker">IPIPET / SMART BENCHTOP TOOL</div><h1>A smarter way<br>to pipette.</h1>
 <div class="subline">PLAN + VISUALIZE + PIPET</div>
@@ -41,6 +42,17 @@ footer{border-top:1px solid #cfc3dc;padding:21px 0 27px;display:flex;justify-con
 <div class="cap"><span class="cap-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 12h36M6 24h36M6 36h36" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="12" r="3.5" fill="#fbf9f7" stroke="currentColor" stroke-width="1.8"/><circle cx="31" cy="24" r="3.5" fill="#fbf9f7" stroke="currentColor" stroke-width="1.8"/><circle cx="15" cy="36" r="3.5" fill="#fbf9f7" stroke="currentColor" stroke-width="1.8"/></svg></span><h2>Optimize</h2><p>Keep track of every sample and transfer volume</p></div>
 <div class="cap"><span class="cap-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5h8v4h-8z"/><path d="M22 9v4h4V9"/><path d="M17 13h14v5H17z"/><path d="M18 18h12v13H18z"/><path d="M15 21h3m12 0h3"/><path d="M21 31h6v7h-6z"/><path d="M22 38h4l-2 6z"/><path d="M20 24h8M20 27h8"/></g><path d="M22 14h4" stroke="currentColor" stroke-width="1.2" opacity=".55"/></svg></span><h2>Execute</h2><p>Get a step-by-step pipetting plan</p></div>
 <div class="cap"><span class="cap-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="10" cy="10" r="3.1" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="24" cy="10" r="3.1" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="38" cy="10" r="3.1" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="10" cy="24" r="3.1" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="24" cy="24" r="3.1" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="38" cy="24" r="3.1" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="10" cy="38" r="3.1" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="24" cy="38" r="3.1" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="38" cy="38" r="3.1" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span><h2>Pool</h2><p>Streamline downstream assays and sequencing</p></div>
+</section>
+<section id="resources" class="resources">
+  <div class="resources-heading"><h2>Resources</h2><span>DOCUMENTATION / DOWNLOADS</span></div>
+  <div class="resource-links">
+    <a href="/usage">How to use iPipet ↗</a>
+    <a href="/community">Shared designs ↗</a>
+    <a href="https://www.thingiverse.com/thing:339588" target="_blank" rel="noopener noreferrer">3D-printable plate adapter (STL) ↗</a>
+    <a href="{{ url_for('static', filename='files/manuscript.pdf') }}" target="_blank" rel="noopener noreferrer">iPipet manuscript (PDF) ↗</a>
+    <a href="{{ url_for('static', filename='files/nature_outlook2024.pdf') }}" target="_blank" rel="noopener noreferrer">Nature Outlook (PDF) ↗</a>
+    <a href="https://github.com/dinovski/iPipet" target="_blank" rel="noopener noreferrer">Source code ↗</a>
+  </div>
 </section></main>
 <footer><span>iPipet · A smart benchtop tool</span><span>96- and 384-well plate workflows</span><span><a href="https://github.com/dinovski/iPipet">GitHub ↗</a></span></footer>
 </div></body></html>
