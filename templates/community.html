@@ -57,7 +57,7 @@ copyright (c) 2014 Dina Zielinski (dina@wi.mit.edu)
     <td>{{ i.plate_type }}</td>
     <td>{{ i.pipet_type }}</td>
     <td><a href="{{ url_for("show", id=i.id, _external=True) }}">Try this design</a></td>
-    <td><a href="{{ url_for("csvdownload", id=i.id, _external=True) }}">Download CSV</a></td>
+    <td><a href="{{ url_for("csvdownload", id=i.id) }}">Download CSV</a></td>
 </tr>
 </tbody>
 {% endfor %}
